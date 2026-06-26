@@ -1,0 +1,361 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-arctic-powder: #F1F6F4;
+  --color-mystic-mint: #D9E8E2;
+  --color-forsythia: #FFC801;
+  --color-deep-saffron: #FF9932;
+  --color-nocturnal: #114C5A;
+  --color-oceanic-noir: #172B36;
+
+  /* Semantic aliases */
+  --bg-primary: #172B36;        /* Oceanic Noir — main dark bg */
+  --bg-secondary: #114C5A;      /* Nocturnal Expedition — card bg */
+  --bg-light: #F1F6F4;          /* Arctic Powder — light sections */
+  --bg-muted: #D9E8E2;          /* Mystic Mint — subtle backgrounds */
+  --accent-primary: #FFC801;    /* Forsythia — primary CTA, highlights */
+  --accent-secondary: #FF9932;  /* Deep Saffron — gradients, hover states */
+  --text-on-dark: #F1F6F4;
+  --text-on-light: #172B36;
+
+  /* Gradient */
+  --gradient-accent: linear-gradient(135deg, #FFC801 0%, #FF9932 100%);
+  --gradient-dark: linear-gradient(135deg, #114C5A 0%, #172B36 100%);
+}
+
+body {
+  color: var(--text-on-dark);
+  background: var(--bg-primary);
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  overflow-x: hidden;
+}
+
+p, span, label, li, button, a {
+  font-family: var(--font-inter), sans-serif;
+}
+
+.section-label {
+  font-family: var(--font-mono), monospace;
+  color: #FF9932;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+code {
+  font-family: var(--font-mono), monospace;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ── Pricing card hover transitions (pure CSS) ── */
+.pricing-card {
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.pricing-card--highlighted {
+  transform: scale(1.04);
+}
+
+.pricing-card--highlighted:hover {
+  transform: scale(1.04) translateY(-6px);
+  box-shadow: 0 0 30px rgba(255, 200, 1, 0.3);
+}
+
+/* ── Feature bento card (pure CSS hover) ── */
+.feature-card {
+  background: #114C5A;
+  border: 1px solid rgba(255, 200, 1, 0.15);
+  transition: border-color 200ms ease-out, background 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.feature-card:hover {
+  border-color: #FFC801;
+  background: linear-gradient(135deg, #114C5A, #172B36);
+  box-shadow: 0 8px 32px rgba(255, 200, 1, 0.08);
+}
+
+/* ── Accordion transitions (pure CSS) ── */
+.accordion-item {
+  border-left: 3px solid transparent;
+  transition: border-color 300ms ease-in-out, background-color 300ms ease;
+  margin-bottom: 0.5rem;
+}
+
+.accordion-item--open {
+  border-left: 3px solid #FFC801;
+  background-color: rgba(17, 76, 90, 0.5);
+}
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 350ms ease-in-out;
+}
+
+.accordion-item--open .accordion-body {
+  max-height: 300px;
+}
+
+.accordion-chevron {
+  transition: transform 300ms ease-in-out;
+}
+
+.accordion-item--open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* ── Layout switch fade (bento ↔ accordion) ── */
+.features-bento,
+.features-accordion {
+  transition: opacity 350ms ease-in-out;
+}
+
+/* ══════════════════════════════════════════
+   Hero section
+   ══════════════════════════════════════════ */
+
+/* Background gradient */
+.hero-section {
+  background: linear-gradient(135deg, #172B36 0%, #114C5A 100%);
+}
+
+/* ── Animated mesh orbs ── */
+.hero-mesh {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-mesh::before,
+.hero-mesh::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.hero-mesh::before {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 200, 1, 0.2) 0%,
+    transparent 70%
+  );
+  top: -15%;
+  left: -10%;
+  animation: heroOrb1 14s ease-in-out infinite;
+}
+
+.hero-mesh::after {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 153, 50, 0.15) 0%,
+    transparent 70%
+  );
+  bottom: -15%;
+  right: -10%;
+  animation: heroOrb2 18s ease-in-out infinite;
+}
+
+@keyframes heroOrb1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(120px, 60px) scale(1.1);
+  }
+  66% {
+    transform: translate(-60px, 120px) scale(0.95);
+  }
+}
+
+@keyframes heroOrb2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-100px, -70px) scale(1.08);
+  }
+  66% {
+    transform: translate(80px, -50px) scale(0.92);
+  }
+}
+
+/* ── Gradient text ── */
+.hero-gradient-text {
+  background: linear-gradient(90deg, #FFC801, #FF9932);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── CTA hover effects ── */
+.hero-cta-primary {
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.hero-cta-primary:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 32px rgba(255, 200, 1, 0.35);
+}
+
+.hero-cta-secondary {
+  transition: background-color 150ms ease-out;
+}
+
+.hero-cta-secondary:hover {
+  background-color: rgba(255, 200, 1, 0.1);
+}
+
+/* ── Entry animation ── */
+@keyframes heroFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-anim {
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+.hero-anim-badge {
+  animation: heroFadeInUp 200ms ease-out 0ms both;
+}
+
+.hero-anim-h1 {
+  animation: heroFadeInUp 250ms ease-out 80ms both;
+}
+
+.hero-anim-sub {
+  animation: heroFadeInUp 250ms ease-out 160ms both;
+}
+
+.hero-anim-cta {
+  animation: heroFadeInUp 200ms ease-out 240ms both;
+}
+
+.hero-anim-stats {
+  animation: heroFadeInUp 200ms ease-out 320ms both;
+}
+
+/* ══════════════════════════════════════════
+   Navigation Header
+   ══════════════════════════════════════════ */
+.nav-header {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 200ms ease-out, border-color 200ms ease-out,
+    backdrop-filter 200ms ease-out;
+}
+
+.nav-scrolled {
+  background: rgba(23, 43, 54, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(255, 200, 1, 0.2);
+}
+
+/* Nav link underline slide-in from left */
+.nav-link {
+  position: relative;
+  transition: color 150ms ease-out;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #FFC801;
+  transition: width 150ms ease-out;
+}
+
+.nav-link:hover {
+  color: #FFC801;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ══════════════════════════════════════════
+   Testimonial cards
+   ══════════════════════════════════════════ */
+.testimonial-card {
+  transition: border-color 200ms ease-out, box-shadow 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(255, 200, 1, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-3px);
+}
+
+/* ══════════════════════════════════════════
+   Entry Loader
+   ══════════════════════════════════════════ */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #172B36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 100ms ease-out;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 3px;
+  background: rgba(255, 200, 1, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #FFC801, #FF9932);
+  border-radius: 2px;
+  transition: width 400ms ease-out;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -17,7 +17,7 @@ const config: Config = {
         "oceanic-noir": "#172B36",
       },
       fontFamily: {
-        mono: ["var(--font-jetbrains-mono)", "monospace"],
+        mono: ["var(--font-mono)", "monospace"],
         sans: ["var(--font-inter)", "sans-serif"],
       },
     },
